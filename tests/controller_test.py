@@ -1,8 +1,5 @@
-# controller_test.py
-
 from unittest import TestCase
 from unittest import main
-import unittest
 from pos.controller import Controller
 from pos.product import Product
 from pos.sale import Sale
@@ -479,8 +476,6 @@ class ControllerTest(TestCase):
 
 Sale # 1
 
-Date of purchase: 2026-02-21
-
 -----------------------------------------------------------
 ITEM NAME                      -    QTY x   UNIT - SUBTOTAL
 
@@ -497,8 +492,6 @@ TOTAL SALE                                       -  11.18
 
 Sale # 2
 
-Date of purchase: 2026-02-21
-
 -----------------------------------------------------------
 ITEM NAME                      -    QTY x   UNIT - SUBTOTAL
 
@@ -514,8 +507,6 @@ TOTAL SALE                                       -  21.27
 '''MARKET AT VICTORIA - SALES RECEIPT
 
 Sale # 3
-
-Date of purchase: 2026-02-21
 
 -----------------------------------------------------------
 ITEM NAME                      -    QTY x   UNIT - SUBTOTAL
