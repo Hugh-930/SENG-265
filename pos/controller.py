@@ -5,6 +5,7 @@ class Controller:
     def __init__(self):
         # Initialize the login state as False (not logged in)
         self._is_logged_in = False
+        self._products = {}
 
     def login(self, username, password):
         # Cannot login again if already logged in
@@ -30,6 +31,13 @@ class Controller:
         # Can only create a product if logged in
         if not self._is_logged_in:
             return None
-            
-        return Product(upc, name, price)
+        
+        # Create a new product and add it to the products dictionary
+        new_product = Product(upc, name, price)
+        self._products[upc] = new_product
+
+        return new_product
     
+    def search_product(self, upc):    
+        # Search for a product by its UPC code and return it if found, otherwise return None        
+        searched_product = self._products.get(upc, None)
