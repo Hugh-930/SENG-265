@@ -58,3 +58,22 @@ class Controller:
         
         # Return a list of all products in the system
         return list_of_products
+
+    def update_product(self, old_upc, new_upc, name, price):
+        # Can only update a product if logged in
+        if not self._is_logged_in:
+            return False
+        
+        if old_upc not in self._products:
+            return False    
+        
+        # Cannot update a product if the new UPC code already exists (and is different from the old UPC)
+        if new_upc in self._products and new_upc != old_upc:
+            return False
+        
+        # Update the product's information
+        updated_product = Product(new_upc, name, price)
+        if new_upc != old_upc:
+            del self._products[old_upc]
+        self._products[new_upc] = updated_product
+        return True

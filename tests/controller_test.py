@@ -119,51 +119,51 @@ class ControllerTest(TestCase):
 		self.assertEqual(0, len(retrieved_list))
 
 
-# 	def test_update_product(self):
-# 		# some products that may be updated
-# 		expected_product_1 = Product("037466022680", "Lindt Excellence Orange", 4.99)
-# 		expected_product_2 = Product("629070500083", "Kicking Horse Coffee", 18.99)
-# 		expected_product_3 = Product("000000003294", "BC Jazz Apple per kg", 5.93)
-# 		expected_product_4 = Product("743434011289", "Lindt Excellence Raspberry", 4.99)
-# 		expected_product_5 = Product("065684112241", "Liberte Strawberry Yogurt", 5.49)
+	def test_update_product(self):
+		# some products that may be updated
+		expected_product_1 = Product("037466022680", "Lindt Excellence Orange", 4.99)
+		expected_product_2 = Product("629070500083", "Kicking Horse Coffee", 18.99)
+		expected_product_3 = Product("000000003294", "BC Jazz Apple per kg", 5.93)
+		expected_product_4 = Product("743434011289", "Lindt Excellence Raspberry", 4.99)
+		expected_product_5 = Product("065684112241", "Liberte Strawberry Yogurt", 5.49)
 
-# 		# cannot do operation without logging in
-# 		self.assertFalse(self.controller.update_product("037466022680", "037466022680", "Lindt Excellence Orange", 5.49), 
-# 			"cannot update product without logging in")
+		# cannot do operation without logging in
+		self.assertFalse(self.controller.update_product("037466022680", "037466022680", "Lindt Excellence Orange", 5.49), 
+			"cannot update product without logging in")
 
-# 		# login
-# 		self.assertTrue(self.controller.login("user", "pos2026"), "login correctly")
+		# login
+		self.assertTrue(self.controller.login("user", "pos2026"), "login correctly")
 
-# 		# try to update a product when there are no products in the system
-# 		self.assertFalse(self.controller.update_product("037466022680", "037466022680", "Lindt Excellence Orange", 5.49),
-# 			"cannot update product when there are no products in the system")
+		# try to update a product when there are no products in the system
+		self.assertFalse(self.controller.update_product("037466022680", "037466022680", "Lindt Excellence Orange", 5.49),
+			"cannot update product when there are no products in the system")
 
-# 		# create some products
-# 		self.controller.create_product("037466022680", "Lindt Excellence Orange", 4.99)
-# 		self.controller.create_product("629070500083", "Kicking Horse Coffee", 18.99)
-# 		self.controller.create_product("000000003294", "BC Jazz Apple per kg", 5.93)
-# 		self.controller.create_product("743434011289", "Lindt Excellence Raspberry", 4.99)
-# 		self.controller.create_product("065684112241", "Liberte Strawberry Yogurt", 5.49)
+		# create some products
+		self.controller.create_product("037466022680", "Lindt Excellence Orange", 4.99)
+		self.controller.create_product("629070500083", "Kicking Horse Coffee", 18.99)
+		self.controller.create_product("000000003294", "BC Jazz Apple per kg", 5.93)
+		self.controller.create_product("743434011289", "Lindt Excellence Raspberry", 4.99)
+		self.controller.create_product("065684112241", "Liberte Strawberry Yogurt", 5.49)
 
-# 		# update one product, but keep the Product key (id) unchanged
-# 		self.assertTrue(self.controller.update_product("037466022680", "037466022680", "Lindt Excellence Orange The Best", 5.49), 
-# 			"update product data and keep the id unchanged")
-# 		actual_product = self.controller.search_product("037466022680")
-# 		self.assertNotEqual(expected_product_1, actual_product, "product has updated data, cannot be equal to the original data")
-# 		expected_product_3a = Product("037466022680", "Lindt Excellence Orange The Best", 5.49)
-# 		self.assertEqual(expected_product_3a, actual_product, "product was updated, its data have to be updated and correct")
+		# update one product, but keep the Product key (id) unchanged
+		self.assertTrue(self.controller.update_product("037466022680", "037466022680", "Lindt Excellence Orange The Best", 5.49), 
+			"update product data and keep the id unchanged")
+		actual_product = self.controller.search_product("037466022680")
+		self.assertNotEqual(expected_product_1, actual_product, "product has updated data, cannot be equal to the original data")
+		expected_product_3a = Product("037466022680", "Lindt Excellence Orange The Best", 5.49)
+		self.assertEqual(expected_product_3a, actual_product, "product was updated, its data have to be updated and correct")
 
-# 		# update one product, and change the Product key (id) as well
-# 		self.assertTrue(self.controller.update_product("065684112241", "165684112242", "Liberte Strawberry Yogurt New", 5.99), 
-# 			"update product data and also change the id")
-# 		actual_product = self.controller.search_product("165684112242")
-# 		self.assertNotEqual(expected_product_5, actual_product, "product has updated data, cannot be equal to the original data")
-# 		expected_product_5a = Product("165684112242", "Liberte Strawberry Yogurt New", 5.99)
-# 		self.assertEqual(expected_product_5a, actual_product, "product was updated, its data have to be updated and correct")
+		# update one product, and change the Product key (id) as well
+		self.assertTrue(self.controller.update_product("065684112241", "165684112242", "Liberte Strawberry Yogurt New", 5.99), 
+			"update product data and also change the id")
+		actual_product = self.controller.search_product("165684112242")
+		self.assertNotEqual(expected_product_5, actual_product, "product has updated data, cannot be equal to the original data")
+		expected_product_5a = Product("165684112242", "Liberte Strawberry Yogurt New", 5.99)
+		self.assertEqual(expected_product_5a, actual_product, "product was updated, its data have to be updated and correct")
 
-# 		# update one product with a conflicting existing id
-# 		self.assertFalse(self.controller.update_product("037466022680", "629070500083", "Lindt Excellence Orange The Best", 5.49), 
-# 			"cannot update product and give it a registered id")
+		# update one product with a conflicting existing id
+		self.assertFalse(self.controller.update_product("037466022680", "629070500083", "Lindt Excellence Orange The Best", 5.49), 
+			"cannot update product and give it a registered id")
 
 
 # 	def test_delete_product(self):
