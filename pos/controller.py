@@ -90,3 +90,11 @@ class Controller:
         # Delete the product from the products dictionary
         del self._products[upc]
         return True
+    
+    def list_products(self):
+        # Can only list products if logged in
+        if not self._is_logged_in:
+            return None
+        
+        # Return a list of all products in the system
+        return list(self._products.values())

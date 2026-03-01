@@ -203,58 +203,58 @@ class ControllerTest(TestCase):
 		self.assertIsNone(self.controller.search_product("065684112241"), "deleted product cannot be found in the system")
 
 
-# 	def test_list_products(self):
-# 		# some products that may be listed
-# 		expected_product_1 = Product("037466022680", "Lindt Excellence Orange", 4.99)
-# 		expected_product_2 = Product("629070500083", "Kicking Horse Coffee", 18.99)
-# 		expected_product_3 = Product("000000003294", "BC Jazz Apple per kg", 5.93)
-# 		expected_product_4 = Product("743434011289", "Lindt Excellence Raspberry", 4.99)
-# 		expected_product_5 = Product("065684112241", "Liberte Strawberry Yogurt", 5.49)
+	def test_list_products(self):
+		# some products that may be listed
+		expected_product_1 = Product("037466022680", "Lindt Excellence Orange", 4.99)
+		expected_product_2 = Product("629070500083", "Kicking Horse Coffee", 18.99)
+		expected_product_3 = Product("000000003294", "BC Jazz Apple per kg", 5.93)
+		expected_product_4 = Product("743434011289", "Lindt Excellence Raspberry", 4.99)
+		expected_product_5 = Product("065684112241", "Liberte Strawberry Yogurt", 5.49)
 
-# 		# cannot do operation without logging in
-# 		self.assertIsNone(self.controller.list_products(), "cannot list products without logging in")
+		# cannot do operation without logging in
+		self.assertIsNone(self.controller.list_products(), "cannot list products without logging in")
 
-# 		# login
-# 		self.assertTrue(self.controller.login("user", "pos2026"), "login correctly")
+		# login
+		self.assertTrue(self.controller.login("user", "pos2026"), "login correctly")
 
-# 		# listing products when there are no products in the system
-# 		products_list = self.controller.list_products()
-# 		self.assertEqual(0, len(products_list), "list of products has size 0")
+		# listing products when there are no products in the system
+		products_list = self.controller.list_products()
+		self.assertEqual(0, len(products_list), "list of products has size 0")
 
-# 		# add one product
-# 		self.controller.create_product("037466022680", "Lindt Excellence Orange", 4.99)
+		# add one product
+		self.controller.create_product("037466022680", "Lindt Excellence Orange", 4.99)
 
-# 		# listing products in a singleton list
-# 		products_list = self.controller.list_products()
-# 		self.assertEqual(1, len(products_list), "list of products has size 1")
-# 		self.assertEqual(expected_product_1, products_list[0], "Lindt Excellence Orange product is the only one in the list of products")
+		# listing products in a singleton list
+		products_list = self.controller.list_products()
+		self.assertEqual(1, len(products_list), "list of products has size 1")
+		self.assertEqual(expected_product_1, products_list[0], "Lindt Excellence Orange product is the only one in the list of products")
 
-# 		# add some more products
-# 		self.controller.create_product("629070500083", "Kicking Horse Coffee", 18.99)
-# 		self.controller.create_product("000000003294", "BC Jazz Apple per kg", 5.93)
-# 		self.controller.create_product("743434011289", "Lindt Excellence Raspberry", 4.99)
-# 		self.controller.create_product("065684112241", "Liberte Strawberry Yogurt", 5.49)
+		# add some more products
+		self.controller.create_product("629070500083", "Kicking Horse Coffee", 18.99)
+		self.controller.create_product("000000003294", "BC Jazz Apple per kg", 5.93)
+		self.controller.create_product("743434011289", "Lindt Excellence Raspberry", 4.99)
+		self.controller.create_product("065684112241", "Liberte Strawberry Yogurt", 5.49)
 
 
-# 		# listing products in a larger list
-# 		products_list = self.controller.list_products()
-# 		self.assertEqual(5, len(products_list), "list of products has size 5")
-# 		self.assertEqual(expected_product_1, products_list[0], "product 1 is the first in the list of products")
-# 		self.assertEqual(expected_product_2, products_list[1], "product 2 is the second in the list of products")
-# 		self.assertEqual(expected_product_3, products_list[2], "product 3 is the third in the list of products")
-# 		self.assertEqual(expected_product_4, products_list[3], "product 4 is the fourth in the list of products")
-# 		self.assertEqual(expected_product_5, products_list[4], "product 5 is the fifth in the list of products")
+		# listing products in a larger list
+		products_list = self.controller.list_products()
+		self.assertEqual(5, len(products_list), "list of products has size 5")
+		self.assertEqual(expected_product_1, products_list[0], "product 1 is the first in the list of products")
+		self.assertEqual(expected_product_2, products_list[1], "product 2 is the second in the list of products")
+		self.assertEqual(expected_product_3, products_list[2], "product 3 is the third in the list of products")
+		self.assertEqual(expected_product_4, products_list[3], "product 4 is the fourth in the list of products")
+		self.assertEqual(expected_product_5, products_list[4], "product 5 is the fifth in the list of products")
 
-# 		# deleting some products
-# 		self.controller.delete_product("037466022680")
-# 		self.controller.delete_product("000000003294")
-# 		self.controller.delete_product("065684112241")
+		# deleting some products
+		self.controller.delete_product("037466022680")
+		self.controller.delete_product("000000003294")
+		self.controller.delete_product("065684112241")
 
-# 		# listing products after deleting some products
-# 		products_list = self.controller.list_products()
-# 		self.assertEqual(2, len(products_list), "list of products has size 2")
-# 		self.assertEqual(expected_product_2, products_list[0], "product 2 is the first in the list of products")
-# 		self.assertEqual(expected_product_4, products_list[1], "product 4 is the second in the list of products")
+		# listing products after deleting some products
+		products_list = self.controller.list_products()
+		self.assertEqual(2, len(products_list), "list of products has size 2")
+		self.assertEqual(expected_product_2, products_list[0], "product 2 is the first in the list of products")
+		self.assertEqual(expected_product_4, products_list[1], "product 4 is the second in the list of products")
 
 
 # 	def test_search_sale(self):
