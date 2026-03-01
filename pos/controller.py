@@ -32,6 +32,10 @@ class Controller:
         if not self._is_logged_in:
             return None
         
+        # Cannot create a product if the UPC code already exists
+        if upc in self._products:
+            return None
+        
         # Create a new product and add it to the products dictionary
         new_product = Product(upc, name, price)
         self._products[upc] = new_product
@@ -41,3 +45,16 @@ class Controller:
     def search_product(self, upc):    
         # Search for a product by its UPC code and return it if found, otherwise return None        
         searched_product = self._products.get(upc, None)
+        return searched_product
+    
+    def retrieve_products(self, string):
+        # Can only retrieve products if logged in
+        if not self._is_logged_in:
+            return None
+        list_of_products = []
+        for product in self._products.values():
+            if string in product.name:
+                list_of_products.append(product)
+        
+        # Return a list of all products in the system
+        return list_of_products
