@@ -166,41 +166,41 @@ class ControllerTest(TestCase):
 			"cannot update product and give it a registered id")
 
 
-# 	def test_delete_product(self):
-# 		# some products that may be deleted
-# 		expected_product_1 = Product("037466022680", "Lindt Excellence Orange", 4.99)
-# 		expected_product_2 = Product("629070500083", "Kicking Horse Coffee", 18.99)
-# 		expected_product_3 = Product("000000003294", "BC Jazz Apple per kg", 5.93)
-# 		expected_product_4 = Product("743434011289", "Lindt Excellence Raspberry", 4.99)
-# 		expected_product_5 = Product("065684112241", "Liberte Strawberry Yogurt", 5.49)
+	def test_delete_product(self):
+		# some products that may be deleted
+		expected_product_1 = Product("037466022680", "Lindt Excellence Orange", 4.99)
+		expected_product_2 = Product("629070500083", "Kicking Horse Coffee", 18.99)
+		expected_product_3 = Product("000000003294", "BC Jazz Apple per kg", 5.93)
+		expected_product_4 = Product("743434011289", "Lindt Excellence Raspberry", 4.99)
+		expected_product_5 = Product("065684112241", "Liberte Strawberry Yogurt", 5.49)
 
-# 		# cannot do operation without logging in
-# 		self.assertFalse(self.controller.delete_product("037466022680"), "cannot delete product without logging in")
+		# cannot do operation without logging in
+		self.assertFalse(self.controller.delete_product("037466022680"), "cannot delete product without logging in")
 
-# 		# login
-# 		self.assertTrue(self.controller.login("user", "pos2026"), "login correctly")
+		# login
+		self.assertTrue(self.controller.login("user", "pos2026"), "login correctly")
 
-# 		# try to delete a product when there are no products in the system
-# 		self.assertFalse(self.controller.delete_product("037466022680"), "cannot delete product when there are no products in the system")
+		# try to delete a product when there are no products in the system
+		self.assertFalse(self.controller.delete_product("037466022680"), "cannot delete product when there are no products in the system")
 
-# 		# add some products
-# 		self.controller.create_product("037466022680", "Lindt Excellence Orange", 4.99)
-# 		self.controller.create_product("629070500083", "Kicking Horse Coffee", 18.99)
-# 		self.controller.create_product("000000003294", "BC Jazz Apple per kg", 5.93)
-# 		self.controller.create_product("743434011289", "Lindt Excellence Raspberry", 4.99)
-# 		self.controller.create_product("065684112241", "Liberte Strawberry Yogurt", 5.49)
+		# add some products
+		self.controller.create_product("037466022680", "Lindt Excellence Orange", 4.99)
+		self.controller.create_product("629070500083", "Kicking Horse Coffee", 18.99)
+		self.controller.create_product("000000003294", "BC Jazz Apple per kg", 5.93)
+		self.controller.create_product("743434011289", "Lindt Excellence Raspberry", 4.99)
+		self.controller.create_product("065684112241", "Liberte Strawberry Yogurt", 5.49)
 
-# 		# delete one product at the start of the collection
-# 		self.assertTrue(self.controller.delete_product("037466022680"), "delete product from the start of the collection")
-# 		self.assertIsNone(self.controller.search_product("037466022680"), "deleted product cannot be found in the system")
+		# delete one product at the start of the collection
+		self.assertTrue(self.controller.delete_product("037466022680"), "delete product from the start of the collection")
+		self.assertIsNone(self.controller.search_product("037466022680"), "deleted product cannot be found in the system")
 
-# 		# delete one product at the middle of the collection
-# 		self.assertTrue(self.controller.delete_product("000000003294"), "delete product from the middle of the collection")
-# 		self.assertIsNone(self.controller.search_product("000000003294"), "deleted product cannot be found in the system")
+		# delete one product at the middle of the collection
+		self.assertTrue(self.controller.delete_product("000000003294"), "delete product from the middle of the collection")
+		self.assertIsNone(self.controller.search_product("000000003294"), "deleted product cannot be found in the system")
 
-# 		# delete one product at the end of the collection
-# 		self.assertTrue(self.controller.delete_product("065684112241"), "delete product from the end of the collection")
-# 		self.assertIsNone(self.controller.search_product("065684112241"), "deleted product cannot be found in the system")
+		# delete one product at the end of the collection
+		self.assertTrue(self.controller.delete_product("065684112241"), "delete product from the end of the collection")
+		self.assertIsNone(self.controller.search_product("065684112241"), "deleted product cannot be found in the system")
 
 
 # 	def test_list_products(self):

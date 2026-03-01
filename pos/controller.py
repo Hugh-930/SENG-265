@@ -77,3 +77,16 @@ class Controller:
             del self._products[old_upc]
         self._products[new_upc] = updated_product
         return True
+
+    def delete_product(self, upc):
+        # Can only delete a product if logged in
+        if not self._is_logged_in:
+            return False
+        
+        # Cannot delete a product if the UPC code does not exist
+        if upc not in self._products:
+            return False
+        
+        # Delete the product from the products dictionary
+        del self._products[upc]
+        return True
