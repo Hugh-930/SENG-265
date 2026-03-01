@@ -27,7 +27,7 @@ class Controller:
         self._is_logged_in = False
         return True
     
-    def create_product(self, upc, name, price):
+    def create_product(self, upc, description, price):
         # Can only create a product if logged in
         if not self._is_logged_in:
             return None
@@ -37,7 +37,7 @@ class Controller:
             return None
         
         # Create a new product and add it to the products dictionary
-        new_product = Product(upc, name, price)
+        new_product = Product(upc, description, price)
         self._products[upc] = new_product
 
         return new_product
@@ -53,13 +53,13 @@ class Controller:
             return None
         list_of_products = []
         for product in self._products.values():
-            if string in product.name:
+            if string in product.description:
                 list_of_products.append(product)
         
         # Return a list of all products in the system
         return list_of_products
 
-    def update_product(self, old_upc, new_upc, name, price):
+    def update_product(self, old_upc, new_upc, description, price):
         # Can only update a product if logged in
         if not self._is_logged_in:
             return False
@@ -72,7 +72,7 @@ class Controller:
             return False
         
         # Update the product's information
-        updated_product = Product(new_upc, name, price)
+        updated_product = Product(new_upc, description, price)
         if new_upc != old_upc:
             del self._products[old_upc]
         self._products[new_upc] = updated_product
