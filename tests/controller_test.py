@@ -2,9 +2,9 @@ from unittest import TestCase
 from unittest import main
 from pos.controller import Controller
 from pos.product import Product
-# from pos.sale import Sale
-# from pos.sale_line_item import SaleLineItem
-# from datetime import date, datetime
+from pos.sale import Sale
+from pos.sale_line_item import SaleLineItem
+from datetime import date, datetime
 
 class ControllerTest(TestCase):
 
@@ -257,35 +257,35 @@ class ControllerTest(TestCase):
 		self.assertEqual(expected_product_4, products_list[1], "product 4 is the second in the list of products")
 
 
-# 	def test_search_sale(self):
-# 		# some sales that could be searched
-# 		sale1 = Sale(1, date(2026, 2, 20), 9.98, 0.49, 0.69, 11.16)
-# 		sale2 = Sale(2, date(2026, 2, 20), 18.99, 0.94, 1.32, 21.25)
-# 		sale3 = Sale(3, date(2026, 2, 21), 37.86, 1.89, 2.65, 42.40)
-# 		sale4 = Sale(4, date(2026, 2, 21), 80.79, 4.03, 5.65, 90.47)
+	def test_search_sale(self):
+		# some sales that could be searched
+		sale1 = Sale(1, date(2026, 2, 20), 9.98, 0.49, 0.69, 11.16)
+		sale2 = Sale(2, date(2026, 2, 20), 18.99, 0.94, 1.32, 21.25)
+		sale3 = Sale(3, date(2026, 2, 21), 37.86, 1.89, 2.65, 42.40)
+		sale4 = Sale(4, date(2026, 2, 21), 80.79, 4.03, 5.65, 90.47)
 		
-# 		# add sales to the sales collection using the add_sale helper method
-# 		# this is not the typical way to add sales, but added here to simplify search tests
-# 		# and to allow the developers to choose their own collection type
-# 		# usually, a sale is initiated, items are recorded, and then the sale is finished
-# 		self.controller.add_sale(sale1)
-# 		self.controller.add_sale(sale2)
-# 		self.controller.add_sale(sale3)
-# 		self.controller.add_sale(sale4)
+		# add sales to the sales collection using the add_sale helper method
+		# this is not the typical way to add sales, but added here to simplify search tests
+		# and to allow the developers to choose their own collection type
+		# usually, a sale is initiated, items are recorded, and then the sale is finished
+		self.controller.add_sale(sale1)
+		self.controller.add_sale(sale2)
+		self.controller.add_sale(sale3)
+		self.controller.add_sale(sale4)
 
-# 		# cannot do operation without logging in
-# 		self.assertIsNone(self.controller.search_sale(1), "cannot search sale without logging in")
+		# cannot do operation without logging in
+		self.assertIsNone(self.controller.search_sale(1), "cannot search sale without logging in")
 
-# 		# login
-# 		self.assertTrue(self.controller.login("user", "pos2026"), "login correctly")
+		# login
+		self.assertTrue(self.controller.login("user", "pos2026"), "login correctly")
 
-# 		# search an inexistent sale
-# 		self.assertIsNone(self.controller.search_sale(23), "searching inexistent sale returns none")
+		# search an inexistent sale
+		self.assertIsNone(self.controller.search_sale(23), "searching inexistent sale returns none")
 
-# 		# search existing sales
-# 		self.assertEqual(sale1, self.controller.search_sale(1), "searching returns sale 1")
-# 		self.assertEqual(sale2, self.controller.search_sale(2), "searching returns sale 2")
-# 		self.assertEqual(sale4, self.controller.search_sale(4), "searching returns sale 4")
+		# search existing sales
+		self.assertEqual(sale1, self.controller.search_sale(1), "searching returns sale 1")
+		self.assertEqual(sale2, self.controller.search_sale(2), "searching returns sale 2")
+		self.assertEqual(sale4, self.controller.search_sale(4), "searching returns sale 4")
 
 
 # 	def test_list_sales(self):
