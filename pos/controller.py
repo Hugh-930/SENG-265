@@ -1,5 +1,5 @@
 from .product import Product
-
+from .sale import Sale
 
 class Controller:
     def __init__(self):
@@ -98,3 +98,72 @@ class Controller:
         
         # Return a list of all products in the system
         return list(self._products.values())
+    
+# US9 – Retrieve product description
+def get_product_description(self, upc):
+    """Returns the description of the product with the given UPC, or None."""
+    product = self._products.get(upc, None)
+    if product is None:
+        return None
+    return product.description
+
+# US10 – Retrieve product price
+def get_product_price(self, upc):
+    """Returns the current price of the product with the given UPC, or None."""
+    product = self._products.get(upc, None)
+    if product is None:
+        return None
+    return product.current_price
+
+# US11 – Search sale by ID
+def search_sale(self, sale_id):
+    """Returns the sale with the given ID, or None if not found."""
+    return self._sales.get(sale_id, None)
+
+# US12 – List all sales
+def list_sales(self):
+    """Returns a list of all finished sales."""
+    if not self._is_logged_in:
+        return None
+    return list(self._sales.values())
+
+# US13 – Initiate a new current sale
+def initiate_sale(self):
+    """Creates a new Sale and sets it as the current sale."""
+    self._current_sale = Sale()
+
+# US14 – Cancel the current sale
+def cancel_current_sale(self):
+    """Unsets the current sale without saving it."""
+    self._current_sale = None
+
+# US15 – Search sale line item in current sale
+def search_sale_line_item(self, code):
+    """Delegates line item search to the current sale."""
+    if self._current_sale is None:
+        return None
+    return self._current_sale.search_sale_line_item(code)
+
+# US16/17 – Add a new sale line item to the current sale
+def add_sale_line_item(self, quantity, upc):
+    """Creates a new SaleLineItem (with price from product) and adds it to current sale."""
+    price = self.get_product_price(upc)
+    item = self._current_sale.create_sale_line_item(quantity, upc, price)
+    self._current_sale.add_sale_line_item(item)
+    return item
+
+# US18 – Finish the current sale
+def finish_current_sale(self):
+    """Finalizes the current sale, stores it, and clears current sale."""
+    self._current_sale.finish(self._next_sale_id, self)
+    self._sales[self._next_sale_id] = self._current_sale
+    self._next_sale_id += 1
+    self._current_sale = None
+
+# US21 – Print receipt for a finished sale
+def print_sale_receipt(self, sale_id):
+    """Returns the stored receipt string for a finished sale."""
+    sale = self.search_sale(sale_id)
+    if sale is None:
+        return None
+    return sale.sale_receipt
