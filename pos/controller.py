@@ -6,6 +6,9 @@ class Controller:
         # Initialize the login state as False (not logged in)
         self._is_logged_in = False
         self._products = {}
+        self._sales = {}           # sale_id -> Sale  
+        self._current_sale = None  
+        self._next_sale_id = 1     
 
     def login(self, username, password):
         # Cannot login again if already logged in
