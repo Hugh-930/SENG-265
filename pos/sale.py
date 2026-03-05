@@ -2,32 +2,34 @@ from datetime import date
 
 
 class Sale:
-    def __init__(self):
-        # Fields set at initiation
-        self.id = None
-        self.date = None
-        self.total = None
-        self.gst = None
-        self.pst = None
-        self.customer_total = None
-        self.sale_receipt = None
+    def __init__(self, id=None, date_value=None, total=None,
+                 gst=None, pst=None, customer_total=None, sale_receipt=None):
+        # Fields set either by constructor (tests) or by finish()
+        self.id = id
+        self.date = date_value
+        self.total = total
+        self.gst = gst
+        self.pst = pst
+        self.customer_total = customer_total
+        self.sale_receipt = sale_receipt
+
         # Internal: line items and auto-increment counter
         self._sale_line_items = {}   # code -> SaleLineItem
         self._next_item_code = 1
-
+        
     def search_sale_line_item(self, code):
         """US15: Search for a line item by its code."""
         return self._sale_line_items.get(code, None)
 
     def create_sale_line_item(self, quantity, upc, price):
-        """US16: Create a new SaleLineItem with auto-incremented code."""
+        # US16: pure creation, no adding
         from pos.sale_line_item import SaleLineItem
         item = SaleLineItem(self._next_item_code, quantity, upc, price)
         self._next_item_code += 1
         return item
 
     def add_sale_line_item(self, item):
-        """US17: Add an already-created SaleLineItem to this sale."""
+        # US17: adding it to the sale
         self._sale_line_items[item.code] = item
 
     def get_sale_line_items(self):
