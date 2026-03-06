@@ -177,13 +177,20 @@ class Controller:
     # US18 – Finish the current sale
     def finish_current_sale(self):
         if not self._is_logged_in or self._current_sale is None:
-            return False
+            return None
+        # cannot finish sale with no sale line items
+        if self._current_sale.get_number_sale_line_items() == 0:
+            return None
         self._current_sale.finish(self._next_sale_id, self)
         self._sales[self._next_sale_id] = self._current_sale
         self._next_sale_id += 1
         self._current_sale = None
-        return True
-
+        return self._sales[self._next_sale_id - 1]
+    
+    def get_number_sales(self):
+        """Helper for tests to check number of sales in the controller."""
+        return len(self._sales)
+    
     # US21 – Print receipt for a finished sale
     def print_sale_receipt(self, sale_id):
         if not self._is_logged_in:
