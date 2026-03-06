@@ -163,16 +163,17 @@ class Controller:
         return self._current_sale.search_sale_line_item(code)
 
     # US16/17 – Add a new sale line item to the current sale
-    def add_sale_line_item(self, quantity, upc):
+    def add_new_sale_line_item(self, quantity, upc):
         if not self._is_logged_in or self._current_sale is None:
             return None
         price = self.get_product_price(upc)
         if price is None:
             return None
-        item = self._current_sale.create_sale_line_item(quantity, upc, price)
+        item = self._current_sale.create_sale_line_item(quantity, price, upc)
         self._current_sale.add_sale_line_item(item)
         return item
 
+    
     # US18 – Finish the current sale
     def finish_current_sale(self):
         if not self._is_logged_in or self._current_sale is None:

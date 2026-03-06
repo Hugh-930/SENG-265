@@ -21,16 +21,21 @@ class Sale:
         """US15: Search for a line item by its code."""
         return self._sale_line_items.get(code, None)
 
-    def create_sale_line_item(self, quantity, upc, price):
+    def create_sale_line_item(self, quantity,price, upc):
         # US16: pure creation, no adding
         from pos.sale_line_item import SaleLineItem
-        item = SaleLineItem(self._next_item_code, quantity, upc, price)
+        item = SaleLineItem(self._next_item_code, quantity, price, upc)
         self._next_item_code += 1
         return item
 
     def add_sale_line_item(self, item):
         # US17: adding it to the sale
         self._sale_line_items[item.code] = item
+    
+    def get_number_sale_line_items(self):
+        """Helper for tests to check number of line items in the current sale."""
+        return len(self.get_sale_line_items())
+    
 
     def get_sale_line_items(self):
         """Return line items in insertion order (by code)."""

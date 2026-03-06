@@ -1,5 +1,5 @@
 class SaleLineItem:
-    def __init__(self, code, quantity, upc, price):
+    def __init__(self, code, quantity, price, upc ):
         self.code = code
         self.quantity = quantity
         self.upc = upc
