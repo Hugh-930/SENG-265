@@ -150,7 +150,7 @@ class Controller:
     def cancel_current_sale(self):
         if not self._is_logged_in:
             return False
-        # cannot cancel sale without initiating it first
+    # cannot cancel sale without initiating it first
         if self._current_sale is None:
             return False
         self._current_sale = None
