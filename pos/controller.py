@@ -123,6 +123,11 @@ class Controller:
         if not self._is_logged_in:
             return None
         return list(self._sales.values())
+    
+    def get_current_sale(self):
+        if not self._is_logged_in:
+            return None
+        return self._current_sale
 
     # Helper used by tests to insert a Sale
     def add_sale(self, sale):
@@ -134,6 +139,9 @@ class Controller:
     # US13 – Initiate a new current sale
     def initiate_sale(self):
         if not self._is_logged_in:
+            return False
+        # cannot initiate sale if there is a current sale in progress
+        if self._current_sale is not None:
             return False
         self._current_sale = Sale()
         return True
