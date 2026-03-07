@@ -3,7 +3,7 @@ class SaleLineItem:
         self.code = code
         self.quantity = quantity
         self.upc = upc
-        self.price = price  # unit price captured at time of sale
+        self.price = float(price)  # unit price captured at time of sale
 
     def get_subtotal(self):
         """Returns quantity * unit price, rounded to 2 decimal places."""
@@ -16,7 +16,7 @@ class SaleLineItem:
                 and self.upc == other.upc and self.price == other.price)
 
     def __str__(self):
-        return (f"{self.code} {self.upc} qty:{self.quantity} "
+        return (f"{self.code} upc:{self.upc} qty:{self.quantity} "
                 f"unit:{self.price:.2f} subtotal:{self.get_subtotal():.2f}")
 
     def __repr__(self):
