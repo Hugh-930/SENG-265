@@ -172,6 +172,12 @@ class Controller:
         item = self._current_sale.create_sale_line_item(quantity, price, upc)
         self._current_sale.add_sale_line_item(item)
         return item
+    
+    def create_sale_line_item(self, quantity, price, upc):  
+        if not self._is_logged_in or self._current_sale is None:
+            return None
+        
+        return self._current_sale.create_sale_line_item(quantity, price, upc)
 
     
     # US18 – Finish the current sale

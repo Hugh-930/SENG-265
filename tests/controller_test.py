@@ -595,7 +595,7 @@ TOTAL SALE                                       -  42.40
 
 		# implement __eq__(self, other) in Post to compare sale line items based on their code, title and text
 		self.assertEqual(expected_sale_line_item_1, actual_sale_line_item, "sale line item 1 was created and its data are correct")
-
+		
 		# after creating the sale line item, one should be able to search it
 		actual_sale_line_item = self.controller.search_sale_line_item(1)
 		self.assertIsNotNone(actual_sale_line_item, "sale line item created and retrieved cannot be null")
