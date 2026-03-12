@@ -1,6 +1,5 @@
 from unittest import TestCase
 from unittest import main
-import unittest
 from pos.controller import Controller
 from pos.product import Product
 from pos.sale import Sale
