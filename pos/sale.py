@@ -55,27 +55,35 @@ class Sale:
         self.sale_receipt = self._build_receipt(controller)
 
     def print_sale_line_item(self, item, controller):
-        """US19: Format a single line item for the receipt."""
         desc = controller.get_product_description(item.upc)
-        return (f"{desc} qty:{item.quantity} "
-                f"unit:{item.price:.2f} total:{item.get_subtotal():.2f}")
+        qty = item.quantity
+        unit = item.price
+        subtotal = item.get_subtotal()
+        return f"{desc:31}- {qty:>6.2f} x {unit:>6.2f} - {subtotal:>6.2f}\n"
 
     def print_all_sale_line_items(self, controller):
-        """US20: Header + each line item formatted."""
-        lines = ["---- Sale Line Items ----"]
+        result = ""
         for item in self.get_sale_line_items():
-            lines.append(self.print_sale_line_item(item, controller))
-        return "\n".join(lines)
+            result += self.print_sale_line_item(item, controller)
+        return result
 
     def _build_receipt(self, controller):
-        """US21: Full receipt string."""
-        lines = [f"Sale ID: {self.id}"]
-        lines.append(self.print_all_sale_line_items(controller))
-        lines.append(f"Sale Total: {self.total:.2f}")
-        lines.append(f"GST (5%): {self.gst:.2f}")
-        lines.append(f"PST (7%): {self.pst:.2f}")
-        lines.append(f"Customer Total: {self.customer_total:.2f}")
-        return "\n".join(lines)
+        sep = "-----------------------------------------------------------\n"
+        receipt = "MARKET AT VICTORIA - SALES RECEIPT\n\n"
+        receipt += f"Sale # {self.id}\n\n"
+        receipt += sep
+        receipt += "ITEM NAME                      -    QTY x   UNIT - SUBTOTAL\n\n"
+        receipt += self.print_all_sale_line_items(controller)
+        receipt += sep
+        receipt += f"{('NET SALE'): <49}- {self.total:6.2f}\n"
+        receipt += f"{('GST (5%)'): <49}- {self.gst:6.2f}\n"
+        receipt += f"{('PST (7%)'): <49}- {self.pst:6.2f}\n"
+        receipt += sep
+        receipt += f"{('TOTAL SALE'): <49}- {self.customer_total:6.2f}\n"
+        return receipt
+
+    def get_sale_receipt(self):
+        return self.sale_receipt
 
     def __eq__(self, other):
         if not isinstance(other, Sale):

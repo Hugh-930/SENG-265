@@ -198,10 +198,31 @@ class Controller:
         return len(self._sales)
     
     # US21 – Print receipt for a finished sale
-    def print_sale_receipt(self, sale_id):
+    def print_sale_receipt(self):
         if not self._is_logged_in:
             return None
-        sale = self.search_sale(sale_id)
-        if sale is None:
+        if self._current_sale is None:
             return None
-        return sale.sale_receipt
+        if self._current_sale.get_number_sale_line_items() == 0:
+            return None
+        return self._current_sale.get_sale_receipt()
+
+    def print_sale_line_item(self, code):
+        if not self._is_logged_in:
+            return None
+        if self._current_sale is None:
+            return None
+        item = self._current_sale.search_sale_line_item(code)
+        if item is None:
+            return None
+        return self._current_sale.print_sale_line_item(item, self)
+
+    def print_sale_line_items(self):
+        if not self._is_logged_in:
+            return None
+        if self._current_sale is None:
+            return None
+        if self._current_sale.get_number_sale_line_items() == 0:
+            return None
+        return self._current_sale.print_all_sale_line_items(self)
+        
