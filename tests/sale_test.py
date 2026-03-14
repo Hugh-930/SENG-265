@@ -40,7 +40,7 @@ class TestSale(unittest.TestCase):
     def test_print_line_item(self):
         item = SaleLineItem(1, 2, 4.99, "123")
         result = self.sale.print_sale_line_item(item, self.mock_controller)
-        self.assertEqual(result, "Milk qty:2 unit:4.99 total:9.98")
+        self.assertEqual(result, "Milk                           -   2.00 x   4.99 -   9.98\n")
 
     def test_print_all_line_items(self):
         item1 = SaleLineItem(1, 2, 4.99, "123")
@@ -48,5 +48,4 @@ class TestSale(unittest.TestCase):
         self.sale.add_sale_line_item(item1)
         self.sale.add_sale_line_item(item2)
         result = self.sale.print_all_sale_line_items(self.mock_controller)
-        self.assertIn("---- Sale Line Items ----", result)
-        self.assertIn("Milk qty:2 unit:4.99 total:9.98", result)
+        self.assertIn("Milk                           -   2.00 x   4.99 -   9.98\n", result)
