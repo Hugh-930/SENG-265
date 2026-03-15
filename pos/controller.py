@@ -81,14 +81,15 @@ class Controller:
     def update_product(self, old_upc, new_upc, description, price):
         # Can only update a product if logged in
         if not self._is_logged_in:
-            return False
+            raise IllegalAccessException("cannot update product without logging in")
 
         if old_upc not in self._products:
-            return False
+            raise IllegalOperationException("cannot update product when there are no products in the system")
 
         # Cannot update if new UPC exists and is different from old UPC
         if new_upc in self._products and new_upc != old_upc:
-            return False
+            raise IllegalOperationException("cannot update product with UPC that already exists")
+
 
         updated_product = Product(new_upc, description, price)
         if new_upc != old_upc:
