@@ -100,10 +100,11 @@ class Controller:
     def delete_product(self, upc):
         # Can only delete a product if logged in
         if not self._is_logged_in:
-            return False
+            raise IllegalAccessException("cannot delete product without logging in")
 
+        # Cannot delete a product that does not exist
         if upc not in self._products:
-            return False
+            raise IllegalOperationException("cannot delete product that does not exist")
 
         del self._products[upc]
         return True
