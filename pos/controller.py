@@ -162,7 +162,7 @@ class Controller:
             raise IllegalAccessException("cannot initiate sale without logging in")
         # cannot initiate sale if there is a current sale in progress
         if self._current_sale is not None:
-            return False
+            raise IllegalOperationException("cannot initiate sale when there is already a current sale in progress")
         self._current_sale = Sale()
         return True
 
@@ -172,7 +172,7 @@ class Controller:
             raise IllegalAccessException("cannot cancel sale without logging in")
     # cannot cancel sale without initiating it first
         if self._current_sale is None:
-            return False
+            raise NoCurrentSaleException("cannot cancel sale without initiating it first")
         self._current_sale = None
         return True
 
@@ -184,17 +184,21 @@ class Controller:
 
     # US16/17 – Add a new sale line item to the current sale
     def add_new_sale_line_item(self, quantity, upc):
-        if not self._is_logged_in or self._current_sale is None:
+        if not self._is_logged_in:
+            raise IllegalAccessException("cannot add sale line item without logging in and initiating a sale")
+        if self._current_sale is None:
             raise NoCurrentSaleException("cannot add sale line item without logging in and initiating a sale")
         price = self.get_product_price(upc)
         if price is None:
-            return None
+            raise InvalidProductException("cannot add sale line item with invalid product UPC")
         item = self._current_sale.create_sale_line_item(quantity, price, upc)
         self._current_sale.add_sale_line_item(item)
         return item
     
     def create_sale_line_item(self, quantity, price, upc):  
-        if not self._is_logged_in or self._current_sale is None:
+        if not self._is_logged_in:
+            raise IllegalAccessException("cannot create sale line item without logging in and initiating a sale")
+        if self._current_sale is None:
             raise NoCurrentSaleException("cannot create sale line item without logging in and initiating a sale")
         
         return self._current_sale.create_sale_line_item(quantity, price, upc)
@@ -202,11 +206,13 @@ class Controller:
     
     # US18 – Finish the current sale
     def finish_current_sale(self):
-        if not self._is_logged_in or self._current_sale is None:
-            return None
+        if not self._is_logged_in:
+            raise IllegalAccessException("cannot finish sale without logging in")
+        if self._current_sale is None:
+            raise NoCurrentSaleException("cannot finish sale without initiating it first")
         # cannot finish sale with no sale line items
         if self._current_sale.get_number_sale_line_items() == 0:
-            return None
+            raise IllegalOperationException("cannot finish sale without adding any sale line items")
         self._current_sale.finish(self._next_sale_id, self)
         self._sales[self._next_sale_id] = self._current_sale
         self._next_sale_id += 1
@@ -222,7 +228,7 @@ class Controller:
         if not self._is_logged_in:
             raise IllegalAccessException("cannot print sale receipt without logging in")
         if self._current_sale is None:
-            return None
+            raise NoCurrentSaleException("cannot print sale receipt without initiating a sale first")
         if self._current_sale.get_number_sale_line_items() == 0:
             return None
         return self._current_sale.get_sale_receipt()
@@ -231,7 +237,7 @@ class Controller:
         if not self._is_logged_in:
             raise IllegalAccessException("cannot print sale line item without logging in")
         if self._current_sale is None:
-            return None
+            raise NoCurrentSaleException("cannot print sale line item without initiating a sale first")
         item = self._current_sale.search_sale_line_item(code)
         if item is None:
             return None
@@ -241,7 +247,7 @@ class Controller:
         if not self._is_logged_in:
             raise IllegalAccessException("cannot print sale line items without logging in")
         if self._current_sale is None:
-            return None
+            raise NoCurrentSaleException("cannot print sale line items without initiating a sale first")
         if self._current_sale.get_number_sale_line_items() == 0:
             return None
         return self._current_sale.print_all_sale_line_items(self)
