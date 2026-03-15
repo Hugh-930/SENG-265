@@ -9,6 +9,7 @@ class Controller:
         self._sales = {}           # sale_id -> Sale
         self._current_sale = None
         self._next_sale_id = 1
+        self.autosave = False
 
     def login(self, username, password):
         # Cannot login again if already logged in
