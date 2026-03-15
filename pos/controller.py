@@ -1,3 +1,5 @@
+import hashlib
+
 from .product import Product
 from .sale import Sale
 from pos.exception.invalid_login_exception import InvalidLoginException
@@ -17,22 +19,29 @@ class Controller:
         self._next_sale_id = 1
         self.autosave = False
 
+    def get_password_hash(self, password):
+        #Creates a SHA-256 hash digest of the password.
+        return hashlib.sha256(password.encode('utf-8')).hexdigest()
+
     def login(self, username, password):
+        user = {"user": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+                "ali": "6394ffec21517605c1b426d43e6fa7eb0cff606ded9c2956821c2c36bfee2810",
+                "kala": "e5268ad137eec951a48a5e5da52558c7727aaa537c8b308b5e403e6b434e036e"}
         # Cannot login again if already logged in
         if self._is_logged_in:
-            return False
+            raise DuplicateLoginException("cannot login again while still logged in")
 
         # Check credentials from controller_test.py
-        if username == "user" and password == "pos2026":
+        if user.get(username) == self.get_password_hash(password):
             self._is_logged_in = True
             return True
 
-        return False
+        raise InvalidLoginException("login in with incorrect username or password")
 
     def logout(self):
         # Can only log out if currently logged in
         if not self._is_logged_in:
-            return False
+            raise InvalidLogoutException("log out only after being logged in")
 
         self._is_logged_in = False
         return True
