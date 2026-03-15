@@ -49,11 +49,11 @@ class Controller:
     def create_product(self, upc, description, price):
         # Can only create a product if logged in
         if not self._is_logged_in:
-            return None
+            raise IllegalAccessException("cannot create product without logging in")
 
         # Cannot create a product if the UPC code already exists
         if upc in self._products:
-            return None
+            raise IllegalOperationException("cannot create product with same upc that is already registered")
 
         # Create a new product and add it to the products dictionary
         new_product = Product(upc, description, price)
@@ -61,13 +61,15 @@ class Controller:
         return new_product
 
     def search_product(self, upc):
+        if not self._is_logged_in:
+            raise IllegalAccessException("cannot search for product without logging in")
         # Search for a product by its UPC code
         return self._products.get(upc, None)
 
     def retrieve_products(self, string):
         # Can only retrieve products if logged in
         if not self._is_logged_in:
-            return None
+            raise IllegalAccessException("cannot retrieve products without logging in")
 
         list_of_products = []
         for product in self._products.values():
