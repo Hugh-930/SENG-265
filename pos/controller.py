@@ -112,8 +112,8 @@ class Controller:
     def list_products(self):
         # Can only list products if logged in
         if not self._is_logged_in:
-            return None
-
+            raise IllegalAccessException("cannot list products without logging in")
+        
         return list(self._products.values())
 
     # US9 – Retrieve product description
