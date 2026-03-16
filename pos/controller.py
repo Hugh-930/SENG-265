@@ -1,8 +1,9 @@
 import hashlib
-
 from .product import Product
 from .sale import Sale
 from .dao.product_dao_json import ProductDAOJSON
+from .dao.sale_dao_pickle import SaleDAOPickle
+
 from pos.exception.invalid_login_exception import InvalidLoginException
 from pos.exception.duplicate_login_exception import DuplicateLoginException
 from pos.exception.invalid_logout_exception import InvalidLogoutException
@@ -15,7 +16,7 @@ class Controller:
     def __init__(self):
         self._is_logged_in = False
         self._products = ProductDAOJSON()
-        self._sales = {}           # sale_id -> Sale
+        self._sales = SaleDAOPickle(self)
         self._current_sale = None
         self._next_sale_id = 1
         self.autosave = False
@@ -127,14 +128,14 @@ class Controller:
     
         if not self._is_logged_in:
             raise IllegalAccessException("cannot search for sale without logging in")
-        return self._sales.get(sale_id, None)
+        return self._sales.search_sale(sale_id)
 
     # US12 – List all sales
     def list_sales(self):
     
         if not self._is_logged_in:
             raise IllegalAccessException("cannot list sales without logging in")
-        return list(self._sales.values())
+        return self._sales.list_sales()
     
     def get_current_sale(self):
         if not self._is_logged_in:
@@ -143,11 +144,8 @@ class Controller:
 
     # Helper used by tests to insert a Sale
     def add_sale(self, sale):
-        if sale.id is None:
-            sale.id = self._next_sale_id
-            self._next_sale_id += 1
-        self._sales[sale.id] = sale
-
+        return self._sales.create_sale(sale)
+        
     # US13 – Initiate a new current sale
     def initiate_sale(self):
         if not self._is_logged_in:
@@ -206,14 +204,13 @@ class Controller:
         if self._current_sale.get_number_sale_line_items() == 0:
             raise IllegalOperationException("cannot finish sale without adding any sale line items")
         self._current_sale.finish(self._next_sale_id, self)
-        self._sales[self._next_sale_id] = self._current_sale
-        self._next_sale_id += 1
+        finished_sale = self._sales.create_sale(self._current_sale)
         self._current_sale = None
-        return self._sales[self._next_sale_id - 1]
-    
+        return finished_sale
+
     def get_number_sales(self):
         """Helper for tests to check number of sales in the controller."""
-        return len(self._sales)
+        return len(self._sales.list_sales())
     
     # US21 – Print receipt for a finished sale
     def print_sale_receipt(self):
