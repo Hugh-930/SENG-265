@@ -2,6 +2,7 @@ import hashlib
 
 from .product import Product
 from .sale import Sale
+from pos.dao.product_dao_json import product_dao_json
 from pos.exception.invalid_login_exception import InvalidLoginException
 from pos.exception.duplicate_login_exception import DuplicateLoginException
 from pos.exception.invalid_logout_exception import InvalidLogoutException
@@ -13,7 +14,7 @@ from pos.exception.invalid_product_exception import InvalidProductException
 class Controller:
     def __init__(self):
         self._is_logged_in = False
-        self._products = {}
+        self._products = product_dao_json()
         self._sales = {}           # sale_id -> Sale
         self._current_sale = None
         self._next_sale_id = 1
@@ -52,13 +53,12 @@ class Controller:
             raise IllegalAccessException("cannot create product without logging in")
 
         # Cannot create a product if the UPC code already exists
-        if upc in self._products:
+        if self._products.search_product(upc) is not None:
             raise IllegalOperationException("cannot create product with same upc that is already registered")
 
         # Create a new product and add it to the products dictionary
-        new_product = Product(upc, description, price)
-        self._products[upc] = new_product
-        return new_product
+        
+        return self._products.create_product(upc, description, price)
 
     def search_product(self, upc):
         if not self._is_logged_in:
