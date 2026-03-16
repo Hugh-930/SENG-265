@@ -1,33 +1,35 @@
-from pos.dao.product_dao import product_dao
-from product import Product
+from pos.dao.product_dao import ProductDAO
 
-class product_dao_json(product_dao):
+class ProductDAOJSON(ProductDAO):
     def __init__(self):
+        super().__init__()
         self._products = {}
     
-    def search_product(self, code):
-        return self._products.get(code, None)
+    def search_product(self, key):
+        return self._products.get(key, None)
     
-    def create_product(self, code, name, price):
-        new_product = Product(code, name, price)
-        self._products[code] = new_product
-        return new_product
+    def create_product(self, product):
+        self._products[product.upc] = product
+        return product
     
-    def retrieve_products(self, string):
+    def retrieve_products(self, search_string):
         list_of_products = []
         for product in self._products.values():
-            if string in product.description:
+            if search_string in product.description:
                 list_of_products.append(product)
         return list_of_products
     
-    def update_product(self, old_upc, new_upc, description, price):
-        updated_product = Product(new_upc, description, price)
-        if new_upc != old_upc:
-            del self._products[old_upc]
-        self._products[new_upc] = updated_product
+    def update_product(self, key, product):
+        # If the product's old UPC code is different from the new UPC code, then delete the old UPC
+        if product.upc != key:
+            del self._products[key]
+        self._products[product.upc] = product
 
         return True
     
-    def delete_product(self, upc):
-        del self._products[upc]
+    def delete_product(self, key):
+        del self._products[key]
         return True
+    
+    def list_products(self):
+        return list(self._products.values())

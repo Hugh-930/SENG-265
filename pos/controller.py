@@ -2,7 +2,7 @@ import hashlib
 
 from .product import Product
 from .sale import Sale
-from pos.dao.product_dao_json import product_dao_json
+from .dao.product_dao_json import ProductDAOJSON
 from pos.exception.invalid_login_exception import InvalidLoginException
 from pos.exception.duplicate_login_exception import DuplicateLoginException
 from pos.exception.invalid_logout_exception import InvalidLogoutException
@@ -14,7 +14,7 @@ from pos.exception.invalid_product_exception import InvalidProductException
 class Controller:
     def __init__(self):
         self._is_logged_in = False
-        self._products = product_dao_json()
+        self._products = ProductDAOJSON()
         self._sales = {}           # sale_id -> Sale
         self._current_sale = None
         self._next_sale_id = 1
@@ -56,9 +56,8 @@ class Controller:
         if self._products.search_product(upc) is not None:
             raise IllegalOperationException("cannot create product with same upc that is already registered")
 
-        # Create a new product and add it to the products dictionary
-        
-        return self._products.create_product(upc, description, price)
+        new_product = Product(upc, description, price)
+        return self._products.create_product(new_product)
 
     def search_product(self, upc):
         if not self._is_logged_in:
@@ -87,7 +86,8 @@ class Controller:
             raise IllegalOperationException("cannot update product with UPC that already exists")
 
         # Update the product with the given UPC code to have the new UPC code, description, and price
-        return self._products.update_product(old_upc, new_upc, description, price)
+        updated_product = Product(new_upc, description, price)
+        return self._products.update_product(old_upc, updated_product)
 
     def delete_product(self, upc):
         # Can only delete a product if logged in
@@ -99,27 +99,27 @@ class Controller:
             raise IllegalOperationException("cannot delete product that does not exist")
 
         # Delete the product with the given UPC code from the products dictionary
-        return True
+        return self._products.delete_product(upc)
 
     def list_products(self):
         # Can only list products if logged in
         if not self._is_logged_in:
             raise IllegalAccessException("cannot list products without logging in")
         
-        return list(self._products.values())
+        return self._products.list_products()
 
     # US9 – Retrieve product description
     def get_product_description(self, upc):
-        product = self._products.get(upc, None)
+        product = self._products.search_product(upc)
         if product is None:
-            return None
+            raise InvalidProductException("cannot retrieve product description with invalid product UPC")
         return product.description
 
     # US10 – Retrieve product price
     def get_product_price(self, upc):
-        product = self._products.get(upc, None)
+        product = self._products.search_product(upc)
         if product is None:
-            return None
+            raise InvalidProductException("cannot retrieve product price with invalid product UPC")
         return product.current_price
 
     # US11 – Search sale by ID
