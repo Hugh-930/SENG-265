@@ -26,9 +26,11 @@ class Controller:
         return hashlib.sha256(password.encode('utf-8')).hexdigest()
 
     def login(self, username, password):
-        user = {"user": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
-                "ali": "6394ffec21517605c1b426d43e6fa7eb0cff606ded9c2956821c2c36bfee2810",
-                "kala": "e5268ad137eec951a48a5e5da52558c7727aaa537c8b308b5e403e6b434e036e"}
+        with open("pos/records/users.txt", "r") as user_file:
+            user = {}
+            for line in user_file:
+                user_info = line.strip().split(",")
+                user[user_info[0]] = user_info[1]
         # Cannot login again if already logged in
         if self._is_logged_in:
             raise DuplicateLoginException("cannot login again while still logged in")
