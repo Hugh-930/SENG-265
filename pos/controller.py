@@ -64,38 +64,30 @@ class Controller:
         if not self._is_logged_in:
             raise IllegalAccessException("cannot search for product without logging in")
         # Search for a product by its UPC code
-        return self._products.get(upc, None)
+        return self._products.search_product(upc)
 
     def retrieve_products(self, string):
         # Can only retrieve products if logged in
         if not self._is_logged_in:
             raise IllegalAccessException("cannot retrieve products without logging in")
 
-        list_of_products = []
-        for product in self._products.values():
-            if string in product.description:
-                list_of_products.append(product)
-
-        return list_of_products
+        # Retrieve a list of products whose description contains the given string
+        return self._products.retrieve_products(string)
 
     def update_product(self, old_upc, new_upc, description, price):
         # Can only update a product if logged in
         if not self._is_logged_in:
             raise IllegalAccessException("cannot update product without logging in")
 
-        if old_upc not in self._products:
+        if self._products.search_product(old_upc) is None:
             raise IllegalOperationException("cannot update product when there are no products in the system")
 
         # Cannot update if new UPC exists and is different from old UPC
-        if new_upc in self._products and new_upc != old_upc:
+        if self._products.search_product(new_upc) is not None and new_upc != old_upc:
             raise IllegalOperationException("cannot update product with UPC that already exists")
 
-
-        updated_product = Product(new_upc, description, price)
-        if new_upc != old_upc:
-            del self._products[old_upc]
-        self._products[new_upc] = updated_product
-        return True
+        # Update the product with the given UPC code to have the new UPC code, description, and price
+        return self._products.update_product(old_upc, new_upc, description, price)
 
     def delete_product(self, upc):
         # Can only delete a product if logged in
@@ -103,10 +95,10 @@ class Controller:
             raise IllegalAccessException("cannot delete product without logging in")
 
         # Cannot delete a product that does not exist
-        if upc not in self._products:
+        if self._products.search_product(upc) is None:
             raise IllegalOperationException("cannot delete product that does not exist")
 
-        del self._products[upc]
+        # Delete the product with the given UPC code from the products dictionary
         return True
 
     def list_products(self):
