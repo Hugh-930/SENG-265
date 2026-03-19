@@ -13,13 +13,17 @@ from pos.exception.no_current_sale_exception import NoCurrentSaleException
 from pos.exception.invalid_product_exception import InvalidProductException
 
 class Controller:
-    def __init__(self):
+    def __init__(self, autosave=False):
+        from pos.configuration import Configuration
+        if autosave:
+            Configuration.autosave = autosave
         self._is_logged_in = False
         self._products = ProductDAOJSON()
         self._sales = SaleDAOPickle(self)
         self._current_sale = None
         self._next_sale_id = 1
-        self.autosave = False
+        self.autosave = Configuration.autosave
+
 
     def get_password_hash(self, password):
         #Creates a SHA-256 hash digest of the password.

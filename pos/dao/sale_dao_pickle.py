@@ -1,22 +1,41 @@
-from .sale_dao import SaleDAO
+import pickle
+import os
+from pos.dao.sale_dao import SaleDAO
+from pos.configuration import Configuration
 
 class SaleDAOPickle(SaleDAO):
     def __init__(self, controller):
         super().__init__()
         self._controller = controller
         self._sales = {}
-    
+        self.autosave = Configuration.autosave
+        if self.autosave:
+            self._load_from_file()
+
+    def _load_from_file(self):
+        path = Configuration.sales_file
+        if not os.path.exists(path):
+            return
+        with open(path, "rb") as f:
+            self._sales = pickle.load(f)
+        if self._sales:
+            self._controller._next_sale_id = max(self._sales.keys()) + 1
+
+    def _save_to_file(self):
+        path = Configuration.sales_file
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as f:
+            pickle.dump(self._sales, f)
+
     def search_sale(self, key):
-        # Return the Sale object with the given key (ID) if it exists, otherwise return None.
         return self._sales.get(key, None)
-    
+
     def create_sale(self, sale):
-        # Assign a unique ID to the sale and add it to the sales dictionary.
-        sale.id = self._controller._next_sale_id
-        self._controller._next_sale_id += 1 
         self._sales[sale.id] = sale
+        if self.autosave:
+            self._save_to_file()
         return sale
 
+
     def list_sales(self):
-        # Return a list of all sales in the system.
         return list(self._sales.values())
