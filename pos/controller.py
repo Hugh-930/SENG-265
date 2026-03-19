@@ -206,13 +206,14 @@ class Controller:
             raise IllegalAccessException("cannot finish sale without logging in")
         if self._current_sale is None:
             raise NoCurrentSaleException("cannot finish sale without initiating it first")
-        # cannot finish sale with no sale line items
         if self._current_sale.get_number_sale_line_items() == 0:
             raise IllegalOperationException("cannot finish sale without adding any sale line items")
         self._current_sale.finish(self._next_sale_id, self)
+        self._next_sale_id += 1
         finished_sale = self._sales.create_sale(self._current_sale)
         self._current_sale = None
         return finished_sale
+
 
     def get_number_sales(self):
         """Helper for tests to check number of sales in the controller."""
