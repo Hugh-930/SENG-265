@@ -15,14 +15,13 @@ from pos.exception.invalid_product_exception import InvalidProductException
 class Controller:
     def __init__(self, autosave=False):
         from pos.configuration import Configuration
-        if autosave:
-            Configuration.autosave = autosave
-        self._is_logged_in = False
-        self._products = ProductDAOJSON()
-        self._sales = SaleDAOPickle(self)
-        self._current_sale = None
-        self._next_sale_id = 1
         self.autosave = Configuration.autosave
+        self._is_logged_in = False
+        self._next_sale_id = 1          # set BEFORE creating DAOs
+        self._current_sale = None
+        self._products = ProductDAOJSON()
+        self._sales = SaleDAOPickle(self)   # this may update _next_sale_id via _load_from_file
+
 
 
     def get_password_hash(self, password):
