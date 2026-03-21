@@ -6,6 +6,7 @@ class ProductDecoder(json.JSONDecoder):
         super().__init__(object_hook=self._decode, *args, **kwargs)
 
     def _decode(self, d):
+        # if the __type__ is Product, it returns a Product object with the corresponding attributes
         if d.get("__type__") == "Product":
             return Product(d["upc"], d["description"], d["current_price"])
         return d
