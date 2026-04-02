@@ -126,7 +126,7 @@ class Controller:
         product = self._products.search_product(upc)
         if product is None:
             raise InvalidProductException("cannot retrieve product price with invalid product UPC")
-        return product.current_price
+        return product.price
 
     # US11 – Search sale by ID
     def search_sale(self, sale_id):
