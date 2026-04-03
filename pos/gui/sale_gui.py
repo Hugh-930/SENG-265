@@ -28,14 +28,20 @@ class SaleGUI(QWidget):
 
         # --- Search Sale by ID (US11) ---
         search_group = QGroupBox("Search Sale by ID (US11)")
+        search_group_layout = QVBoxLayout()
         search_layout = QHBoxLayout()
         self.search_id = QLineEdit()
         self.search_id.setPlaceholderText("Enter Sale ID")
         search_btn = QPushButton("Search")
         search_btn.clicked.connect(self.search_sale)
+        self.search_result = QLineEdit("")
+        self.search_result.setReadOnly(True)
+
         search_layout.addWidget(self.search_id)
         search_layout.addWidget(search_btn)
-        search_group.setLayout(search_layout)
+        search_group_layout.addLayout(search_layout)
+        search_group_layout.addWidget(self.search_result)
+        search_group.setLayout(search_group_layout)
         layout.addWidget(search_group)
 
         # --- List all sales (US12) ---
@@ -111,25 +117,24 @@ class SaleGUI(QWidget):
         layout.addWidget(retrieve_group)
 
     def search_sale(self):
-        # """Handle search sale by ID: call controller.search_sale (US11)."""
-        # sale_id = self.search_id.text().strip()
-        # if not sale_id:
-        #     QMessageBox.warning(self, "Input Error", "Please enter a Sale ID to search.")
-        #     return
-        # try:
-        #     sale = self.controller.search_sale(sale_id)
-        #     if not sale:
-        #         QMessageBox.information(self, "Not Found", f"No sale found with ID: {sale_id}")
-        #         return
-        #     self.sale_model.setRowCount(0)
-        #     for item in sale.items:
-        #         row = [QStandardItem(sale.sale_id), QStandardItem(item.description), QStandardItem(f"{item.price:.2f}")]
-        #         self.sale_model.appendRow(row)
-        # except IllegalAccessException as e:
-        #     QMessageBox.critical(self, "Access Denied", str(e))
-        # except IllegalOperationException as e:
-        #     QMessageBox.critical(self, "Operation Error", str(e))
-        return None
+        """Handle search sale by ID: call controller.search_sale (US11)."""
+        sale_id = int(self.search_id.text().strip())
+        if not sale_id:
+            QMessageBox.warning(self, "Input Error", "Please enter a Sale ID to search.")
+            return
+        try:
+            sale = self.controller.search_sale(sale_id)
+            if not sale:
+                QMessageBox.information(self, "Not Found", f"No sale found with ID: {sale_id}")
+                return
+            result_str = f"Sale ID: {sale.id}  |  Date: {sale.date}  |  Net Sale: ${sale.total:6.2f}  |  GST (5%): ${sale.gst:6.2f}  |  PST (7%): ${sale.pst:6.2f}  |  Total: ${sale.customer_total:6.2f}"
+            self.search_result.setText(result_str)
+            
+        except IllegalAccessException as e:
+            QMessageBox.critical(self, "Access Denied", str(e))
+        except IllegalOperationException as e:
+            QMessageBox.critical(self, "Operation Error", str(e))
+        
 
     def list_sales(self):
         # """Handle list all sales: call controller.list_sales (US12)."""
