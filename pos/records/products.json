@@ -1,1 +1,1 @@
-[{"__type__": "Product", "upc": "1", "description": "apple", "price": 5.0}]
+[{"__type__": "Product", "upc": "1", "description": "apple", "price": 5.0}, {"__type__": "Product", "upc": "2", "description": "banana", "price": 3.0}, {"__type__": "Product", "upc": "3", "description": "grape", "price": 8.0}, {"__type__": "Product", "upc": "4", "description": "melon", "price": 15.0}, {"__type__": "Product", "upc": "5", "description": "orange", "price": 3.4}]

@@ -47,6 +47,7 @@ class SaleGUI(QWidget):
         # list_retrieve.addWidget(list_btn)
 
         self.sale_view = QTableView()
+        self.sale_view.setMinimumHeight(150)
         self.sale_model = QStandardItemModel()
         self.sale_model.setHorizontalHeaderLabels(["Sale ID", "Item", "Total Price"])
         self.sale_view.setModel(self.sale_model)
@@ -95,6 +96,19 @@ class SaleGUI(QWidget):
 
         
         # --- Retrieve an existing sale receipt by sale ID (US21) ---
+        retrieve_group = QGroupBox("Retrieve Sale Receipt by ID (US21)")
+        retrieve_layout = QVBoxLayout()
+        self.retrieve_id = QLineEdit()
+        self.retrieve_id.setPlaceholderText("Enter Sale ID")
+        retrieve_btn = QPushButton("Retrieve Receipt")  
+        retrieve_btn.clicked.connect(self.retrieve_sale)
+        self.retrieve_result = QPlainTextEdit()
+        self.retrieve_result.setReadOnly(True)
+        retrieve_layout.addWidget(self.retrieve_id)
+        retrieve_layout.addWidget(retrieve_btn)
+        retrieve_layout.addWidget(self.retrieve_result)
+        retrieve_group.setLayout(retrieve_layout)
+        layout.addWidget(retrieve_group)
 
     def search_sale(self):
         # """Handle search sale by ID: call controller.search_sale (US11)."""
@@ -141,3 +155,5 @@ class SaleGUI(QWidget):
     def cancel_sale(self):
         return None
     
+    def retrieve_sale(self):
+        return None

@@ -71,6 +71,7 @@ class ProductGUI(QWidget):
         filter_row.addWidget(list_btn)
         list_layout.addLayout(filter_row)
         self.product_table = QTableView()
+        self.product_table.setMinimumHeight(150)
         self.product_model = QStandardItemModel()
         self.product_model.setHorizontalHeaderLabels(["UPC", "Description", "Price"])
         self.product_table.setModel(self.product_model)
