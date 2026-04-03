@@ -55,7 +55,7 @@ class SaleGUI(QWidget):
         self.sale_view = QTableView()
         self.sale_view.setMinimumHeight(150)
         self.sale_model = QStandardItemModel()
-        self.sale_model.setHorizontalHeaderLabels(["Sale ID", "Item", "Total Price"])
+        self.sale_model.setHorizontalHeaderLabels(["Sale ID", "Date", "Total", "Customer Total"])
         self.sale_view.setModel(self.sale_model)
         self.sale_view.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.sale_view.setEditTriggers(QTableView.EditTrigger.NoEditTriggers)
@@ -137,18 +137,17 @@ class SaleGUI(QWidget):
         
 
     def list_sales(self):
-        # """Handle list all sales: call controller.list_sales (US12)."""
-        # try:
-        #     sales = self.controller.list_sales()
-        #     self.sale_model.setRowCount(0)
-        #     for sale in sales:
-        #         for item in sale.items:
-        #             row = [QStandardItem(sale.sale_id), QStandardItem(item.description), QStandardItem(f"{item.price:.2f}")]
-        #             self.sale_model.appendRow(row)
-        # except IllegalAccessException as e:
-        #     QMessageBox.critical(self, "Access Denied", str(e))
-        # except IllegalOperationException as e:
-        #     QMessageBox.critical(self, "Operation Error", str(e))
+        """Handle list all sales: call controller.list_sales (US12)."""
+        try:
+            sales = self.controller.list_sales()
+            self.sale_model.setRowCount(0)
+            for sale in sales:
+                row = [QStandardItem(str(sale.id)), QStandardItem(str(sale.date)), QStandardItem(f"{sale.total:.2f}"), QStandardItem(f"{sale.customer_total:.2f}")]
+                self.sale_model.appendRow(row)
+        except IllegalAccessException as e:
+            QMessageBox.critical(self, "Access Denied", str(e))
+        except IllegalOperationException as e:
+            QMessageBox.critical(self, "Operation Error", str(e))
         return None
     
     def add_sale(self):
