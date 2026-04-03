@@ -132,7 +132,7 @@ class ProductGUI(QWidget):
             upc = self.search_upc.text().strip()
             product = self.controller.search_product(upc)
             if product:
-                self.search_result.setText(f"UPC: {product.upc}  |  {product.description}  |  ${product.current_price:.2f}")
+                self.search_result.setText(f"UPC: {product.upc}  |  {product.description}  |  ${product.price:.2f}")
             else:
                 self.search_result.setText("Product not found.")
         except IllegalAccessException as e:
@@ -165,7 +165,7 @@ class ProductGUI(QWidget):
         for p in products:
             row = [QStandardItem(p.upc),
                    QStandardItem(p.description),
-                   QStandardItem(f"{p.current_price:.2f}")]
+                   QStandardItem(f"{p.price:.2f}")]
             self.product_model.appendRow(row)
 
     def update_product(self):

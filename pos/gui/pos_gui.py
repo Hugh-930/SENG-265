@@ -5,9 +5,10 @@ from pos.exception.invalid_login_exception import InvalidLoginException
 from pos.exception.duplicate_login_exception import DuplicateLoginException
 from pos.exception.invalid_logout_exception import InvalidLogoutException
 from pos.gui.product_gui import ProductGUI
+from pos.gui.sale_gui import SaleGUI
 from PyQt6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
                              QHBoxLayout, QLabel, QLineEdit, QPushButton,
-                             QMessageBox, QStackedWidget)
+                             QMessageBox, QStackedWidget, QScrollArea)
 
 class PosGUI(QMainWindow):
     """Main GUI window for the Point of Sales system."""
@@ -50,6 +51,8 @@ class PosGUI(QMainWindow):
         return widget
 
     def _build_main_screen(self):
+        scroll_area = QScrollArea()
+        scroll_area.setWidgetResizable(True)
         """Build and return the main screen widget with product/sale tabs."""
         widget = QWidget()
         layout = QVBoxLayout(widget)
@@ -63,7 +66,11 @@ class PosGUI(QMainWindow):
         layout.addLayout(top_bar)
         self.product_gui = ProductGUI(self.controller)
         layout.addWidget(self.product_gui)
-        return widget
+        self.sale_gui = SaleGUI(self.controller)
+        layout.addWidget(self.sale_gui)
+
+        scroll_area.setWidget(widget)
+        return scroll_area
 
     def login(self):
         """Handle login button: call controller.login (US01)."""

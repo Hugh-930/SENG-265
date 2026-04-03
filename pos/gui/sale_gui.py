@@ -1,0 +1,105 @@
+from pos.exception.illegal_access_exception import IllegalAccessException
+from pos.exception.illegal_operation_exception import IllegalOperationException
+from pos.exception.invalid_product_exception import InvalidProductException
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QStandardItemModel, QStandardItem
+from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel,
+                             QLineEdit, QPushButton, QMessageBox, QTableView,
+                             QHeaderView, QFormLayout, QGroupBox)
+
+class SaleGUI(QWidget):
+    """Sale management widget handling all sale user stories US09-US12."""
+
+    def __init__(self, controller):
+        """Initialize SaleGUI with a controller instance.
+        
+        Args:
+            controller: The Controller object to call sale methods on.
+        """
+        super().__init__()
+        self.controller = controller
+        self.init_ui()
+
+    def init_ui(self):
+        """Build the sale management UI layout."""
+        layout = QVBoxLayout(self)
+        layout.setSpacing(10)
+        layout.setContentsMargins(10, 10, 10, 10)
+
+        # --- Search Sale by ID (US11) ---
+        search_group = QGroupBox("Search Sale by ID (US11)")
+        search_layout = QHBoxLayout()
+        self.search_id = QLineEdit()
+        self.search_id.setPlaceholderText("Enter Sale ID")
+        search_btn = QPushButton("Search")
+        search_btn.clicked.connect(self.search_sale)
+        search_layout.addWidget(self.search_id)
+        search_layout.addWidget(search_btn)
+        search_group.setLayout(search_layout)
+        layout.addWidget(search_group)
+
+        # --- List all sales (US12) ---
+        list_group = QGroupBox("List All Sales (US12)")
+        list_layout = QVBoxLayout()
+        # list_retrieve = QHBoxLayout()
+        list_btn = QPushButton("List All Sales")
+        list_btn.clicked.connect(self.list_sales)
+        # list_retrieve.addWidget(list_btn)
+
+        self.sale_view = QTableView()
+        self.sale_model = QStandardItemModel()
+        self.sale_model.setHorizontalHeaderLabels(["Sale ID", "Item", "Total Price"])
+        self.sale_view.setModel(self.sale_model)
+        self.sale_view.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.sale_view.setEditTriggers(QTableView.EditTrigger.NoEditTriggers)
+        self.sale_view.setSelectionBehavior(QTableView.SelectionBehavior.SelectRows)
+        
+        list_layout.addWidget(list_btn)
+        list_layout.addWidget(self.sale_view)
+        list_group.setLayout(list_layout)
+        layout.addWidget(list_group)
+
+        # --- Initiate new sale (US13) ---
+        initiate_group = QGroupBox("Initiate New Sale (US13)")
+        initiate_layout = QHBoxLayout()
+
+        # --- Cancel current sale (US14) ---
+        # --- Add new sale line item to the current sale (US17) ---
+        # --- Finish current sale (US18) ---
+        # --- Retrieve an existing sale receipt by sale ID (US21) ---
+
+    def search_sale(self):
+        # """Handle search sale by ID: call controller.search_sale (US11)."""
+        # sale_id = self.search_id.text().strip()
+        # if not sale_id:
+        #     QMessageBox.warning(self, "Input Error", "Please enter a Sale ID to search.")
+        #     return
+        # try:
+        #     sale = self.controller.search_sale(sale_id)
+        #     if not sale:
+        #         QMessageBox.information(self, "Not Found", f"No sale found with ID: {sale_id}")
+        #         return
+        #     self.sale_model.setRowCount(0)
+        #     for item in sale.items:
+        #         row = [QStandardItem(sale.sale_id), QStandardItem(item.description), QStandardItem(f"{item.price:.2f}")]
+        #         self.sale_model.appendRow(row)
+        # except IllegalAccessException as e:
+        #     QMessageBox.critical(self, "Access Denied", str(e))
+        # except IllegalOperationException as e:
+        #     QMessageBox.critical(self, "Operation Error", str(e))
+        return None
+
+    def list_sales(self):
+        # """Handle list all sales: call controller.list_sales (US12)."""
+        # try:
+        #     sales = self.controller.list_sales()
+        #     self.sale_model.setRowCount(0)
+        #     for sale in sales:
+        #         for item in sale.items:
+        #             row = [QStandardItem(sale.sale_id), QStandardItem(item.description), QStandardItem(f"{item.price:.2f}")]
+        #             self.sale_model.appendRow(row)
+        # except IllegalAccessException as e:
+        #     QMessageBox.critical(self, "Access Denied", str(e))
+        # except IllegalOperationException as e:
+        #     QMessageBox.critical(self, "Operation Error", str(e))
+        return None

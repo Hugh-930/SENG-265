@@ -8,6 +8,6 @@ class ProductEncoder(json.JSONEncoder):
                 "__type__": "Product",
                 "upc": obj.upc,
                 "description": obj.description,
-                "current_price": obj.current_price
+                "price": obj.price
             }
         return super().default(obj)
