@@ -5,7 +5,7 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QStandardItemModel, QStandardItem
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel,
                              QLineEdit, QPushButton, QMessageBox, QTableView,
-                             QHeaderView, QFormLayout, QGroupBox)
+                             QHeaderView, QFormLayout, QGroupBox, QPlainTextEdit)
 
 class SaleGUI(QWidget):
     """Sale management widget handling all sale user stories US09-US12."""
@@ -61,11 +61,39 @@ class SaleGUI(QWidget):
 
         # --- Initiate new sale (US13) ---
         initiate_group = QGroupBox("Initiate New Sale (US13)")
-        initiate_layout = QHBoxLayout()
+        initiate_layout = QFormLayout()
+        self.create_quantity = QLineEdit()
+        self.create_upc = QLineEdit()
+        self.create_price = QLineEdit()
+        initiate_layout.addRow("Product Quantity:", self.create_quantity)
+        initiate_layout.addRow("Product UPC:", self.create_upc)
+
+        # --- Add new sale line item to the current sale (US17) ---
+        add_btn = QPushButton("Add item")
+        add_btn.clicked.connect(self.add_sale)
+        self.add_item_result = QLineEdit("")
+        self.add_item_result.setReadOnly(True)
+        initiate_layout.addRow(add_btn, self.add_item_result)
+
+        # --- Finish current sale (US18) ---
+        finish_btn = QPushButton("Finish Sale")
+        finish_btn.clicked.connect(self.finish_sale)
+        self.finish_result = QPlainTextEdit()
+        self.finish_result.setReadOnly(True)
 
         # --- Cancel current sale (US14) ---
-        # --- Add new sale line item to the current sale (US17) ---
-        # --- Finish current sale (US18) ---
+        cancel_btn = QPushButton("Cancel Sale")
+        cancel_btn.clicked.connect(self.cancel_sale)
+
+        button_row = QHBoxLayout()
+        button_row.addWidget(finish_btn)
+        button_row.addWidget(cancel_btn)
+        initiate_layout.addRow(button_row)
+        initiate_layout.addRow(self.finish_result)
+        initiate_group.setLayout(initiate_layout)
+        layout.addWidget(initiate_group)
+
+        
         # --- Retrieve an existing sale receipt by sale ID (US21) ---
 
     def search_sale(self):
@@ -103,3 +131,13 @@ class SaleGUI(QWidget):
         # except IllegalOperationException as e:
         #     QMessageBox.critical(self, "Operation Error", str(e))
         return None
+    
+    def add_sale(self):
+        return None
+    
+    def finish_sale(self):
+        return None
+    
+    def cancel_sale(self):
+        return None
+    
