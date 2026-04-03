@@ -1,3 +1,4 @@
+from pos.exception.no_current_sale_exception import NoCurrentSaleException
 from pos.exception.illegal_access_exception import IllegalAccessException
 from pos.exception.illegal_operation_exception import IllegalOperationException
 from pos.exception.invalid_product_exception import InvalidProductException
@@ -71,7 +72,6 @@ class SaleGUI(QWidget):
         initiate_layout = QFormLayout()
         self.create_quantity = QLineEdit()
         self.create_upc = QLineEdit()
-        self.create_price = QLineEdit()
         initiate_layout.addRow("Product Quantity:", self.create_quantity)
         initiate_layout.addRow("Product UPC:", self.create_upc)
 
@@ -86,6 +86,8 @@ class SaleGUI(QWidget):
         finish_btn = QPushButton("Finish Sale")
         finish_btn.clicked.connect(self.finish_sale)
         self.finish_result = QPlainTextEdit()
+        self.finish_result.setMinimumHeight(200)
+        self.finish_result.setPlaceholderText("Sale receipt will be displayed here")  
         self.finish_result.setReadOnly(True)
 
         # --- Cancel current sale (US14) ---
@@ -151,12 +153,64 @@ class SaleGUI(QWidget):
         return None
     
     def add_sale(self):
-        return None
+        """Handle add sale line item: Initiate if there is no current sale,call controller.add_sale_line_item (US17)."""
+        try:
+            if self.controller.get_current_sale() is None:
+                self.controller.initiate_sale()
+            
+            quantity = float(self.create_quantity.text().strip())
+            upc = self.create_upc.text().strip()
+            sale_line_item = self.controller.add_new_sale_line_item(quantity, upc)
+            registered_str = self.controller.print_sale_line_item(sale_line_item.code)
+            QMessageBox.information(self, "Item Registered", f"upc:{upc} was added to the current sale")
+            self.add_item_result.setText("Registered: " + registered_str)
+            self.create_quantity.clear()
+            self.create_upc.clear()
+        except IllegalAccessException as e:
+            QMessageBox.critical(self, "Access Denied", str(e))
+        except IllegalOperationException as e:
+            QMessageBox.critical(self, "Operation Error", str(e))
+        except InvalidProductException as e:
+            QMessageBox.critical(self, "Invalid Product", str(e))
+        except NoCurrentSaleException as e:
+            QMessageBox.critical(self, "No Current Sale", str(e))
+        except ValueError:
+            QMessageBox.warning(self, "Input Error", "Please enter valid numbers for quantity and price.")
+
     
     def finish_sale(self):
+        """Handle finish current sale: call controller.finish_current_sale (US18)."""
+        confirm = QMessageBox.question(self, "Confirm Finish", "Are you sure you want to finish the current sale?", QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+        if confirm == QMessageBox.StandardButton.Yes:   
+            try:
+                finished_sale = self.controller.finish_current_sale()
+                QMessageBox.information(self, "Sale Finished", "Current sale has been concluded. See receipt below.")
+                self.finish_result.setPlainText(finished_sale.get_sale_receipt())
+            except IllegalAccessException as e:
+                QMessageBox.critical(self, "Access Denied", str(e))
+            except IllegalOperationException as e:
+                QMessageBox.critical(self, "Operation Error", str(e))
+            except NoCurrentSaleException as e:
+                QMessageBox.critical(self, "No Current Sale", str(e))
         return None
-    
+            
     def cancel_sale(self):
+        """Handle cancel current sale: call controller.cancel_current_sale (US14)."""
+        confirm = QMessageBox.question(self, "Confirm Cancel", "Are you sure you want to cancel the current sale?", QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+        if confirm == QMessageBox.StandardButton.Yes:
+            try:
+                self.controller.cancel_current_sale()
+                QMessageBox.information(self, "Sale Canceled", "Current sale has been canceled.")
+                self.create_quantity.clear()
+                self.create_upc.clear()
+                self.add_item_result.clear()
+                self.finish_result.clear()
+            except IllegalAccessException as e:
+                QMessageBox.critical(self, "Access Denied", str(e))
+            except IllegalOperationException as e:
+                QMessageBox.critical(self, "Operation Error", str(e))
+            except NoCurrentSaleException as e:
+                QMessageBox.critical(self, "No Current Sale", str(e))
         return None
     
     def retrieve_sale(self):
