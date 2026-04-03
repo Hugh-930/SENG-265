@@ -111,6 +111,8 @@ class SaleGUI(QWidget):
         retrieve_btn = QPushButton("Retrieve Receipt")  
         retrieve_btn.clicked.connect(self.retrieve_sale)
         self.retrieve_result = QPlainTextEdit()
+        self.retrieve_result.setMinimumHeight(200)
+        self.retrieve_result.setPlaceholderText("Sale receipt will be displayed here")
         self.retrieve_result.setReadOnly(True)
         retrieve_layout.addWidget(self.retrieve_id)
         retrieve_layout.addWidget(retrieve_btn)
@@ -214,4 +216,21 @@ class SaleGUI(QWidget):
         return None
     
     def retrieve_sale(self):
-        return None
+        """Handle retrieve sale receipt by ID: call controller.search_sale and get_sale_receipt (US21)."""
+        sale_id = int(self.retrieve_id.text().strip())
+        if not sale_id:
+            QMessageBox.warning(self, "Input Error", "Please enter a Sale ID to retrieve receipt.")
+            return
+        try:
+            sale = self.controller.search_sale(sale_id)
+            if not sale:
+                QMessageBox.information(self, "Not Found", f"No sale found with ID: {sale_id}")
+                return
+            receipt = sale.get_sale_receipt()
+            self.retrieve_result.setPlainText(receipt)
+        except IllegalAccessException as e:
+            QMessageBox.critical(self, "Access Denied", str(e))
+        except IllegalOperationException as e:
+            QMessageBox.critical(self, "Operation Error", str(e))
+        except NoCurrentSaleException as e:
+            QMessageBox.critical(self, "No Current Sale", str(e))
