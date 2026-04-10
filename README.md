@@ -1,93 +1,102 @@
-# pos
+# Point of Sales (PoS) System
 
+A fully functional, desktop-based Point of Sales (PoS) system built in Python. This project was developed in three phases, evolving from a simple in-memory domain model to a fully persistent application with a Model-View-Controller (MVC) architecture and a Graphical User Interface (GUI). 
 
+##  Tech Stack & Architecture
+* **Language:** Python 3.9+
+* **Architecture:** Model-View-Controller (MVC)
+* **GUI Framework:** PyQt6 (`QTableView`, `QPlainTextEdit`)
+* **Data Persistence:** Data Access Object (DAO) pattern using `json` (products), `pickle` (sales), and flat text files (user credentials).
+* **Security:** Passwords hashed using SHA-256.
+* **Testing:** Automated unit, controller, and integration testing using Python's built-in `unittest` framework.
 
-## Getting started
+---
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Key Features
+* **Authentication:** Secure user login and logout system verifying SHA-256 hashed passwords.
+* **Product Management (CRUD):** Create, retrieve, update, and delete products using universal product codes (UPC).
+* **Sales Transactions:** Initiate sales, add line items (automatically fetching current product prices), calculate totals including GST (5%) and PST (7%), and cancel active sales.
+* **Receipt Generation:** Automatically generate and display formatted sale receipts upon finishing a transaction.
+* **Data Persistence:** Automatic saving and loading of system state, ensuring no data is lost between sessions. 
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+---
 
-## Add your files
+## Project Evolution (The 3 Phases)
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+This repository is the culmination of three progressive assignments:
 
+* **Phase 1 (In-Memory Model):** Developed the core domain model (`Product`, `Sale`, `SaleLineItem`) and the central `Controller`. Implemented the core business logic and validated it using strict controller tests and unit tests.
+* **Phase 2 (Persistence Layer):** Refactored the architecture to decouple data storage by implementing Data Access Objects (DAOs). Added serialization to store products as JSON (`products.json`), sales as binary files (`sales.dat`), and integrated secure password reading from `users.txt`. Handled custom exceptions and built integration tests.
+* **Phase 3 (Graphical User Interface):** Replaced a prototype Command-Line Interface (CLI) with a robust GUI using PyQt6. Connected the View to the Controller, ensuring the underlying model updates seamlessly through user interactions.
+
+---
+
+## Repository Structure
+```text
+groupXXX/
+│
+├── pos/
+│   ├── main.py                # Main entry point for the application
+│   ├── controller.py          # Core controller handling business logic
+│   ├── configuration.py       # Configuration settings (e.g., autosave toggles)
+│   ├── product.py             # Product model
+│   ├── sale.py                # Sale model
+│   ├── sale_line_item.py      # Sale Line Item model
+│   │
+│   ├── cli/                   # Prototype Command-Line Interface
+│   ├── gui/                   # PyQt6 GUI files (pos_gui.py)
+│   ├── exception/             # Custom exception classes
+│   │
+│   ├── dao/                   # Data Access Objects
+│   │   ├── product_dao_json.py 
+│   │   ├── sale_dao_pickle.py
+│   │   ├── product_encoder.py / product_decoder.py
+│   │
+│   └── records/               # Persistent data storage files
+│       ├── users.txt
+│       ├── products.json
+│       └── sales.dat
+│
+└── tests/                     # Automated Test Suites
+    ├── controller_test.py
+    ├── integration_test.py
+    ├── product_test.py
+    ├── sale_test.py
+    └── sale_line_item_test.py
 ```
-cd existing_repo
-git remote add origin https://gitlab.csc.uvic.ca/courses/2026011/SENG265_COSI/course_code/pos.git
-git branch -M main
-git push -uf origin main
+---
+
+### Prerequisites
+Make sure you have Python 3.9+ installed. You will also need to install the PyQt6 library:
+```bash
+pip install PyQt6
 ```
 
-## Integrate with your tools
+### Launching the Application
+Navigate to the root directory of the repository (groupXXX) and run the main module.
 
-* [Set up project integrations](https://gitlab.csc.uvic.ca/courses/2026011/SENG265_COSI/course_code/pos/-/settings/integrations)
+To run the GUI version (Final Product):
+```bash
+python -m pos gui
+```
 
-## Collaborate with your team
+To run the prototype CLI version:
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+```bash
+python -m pos cli
+```
 
-## Test and Deploy
+### Running the Tests
+To verify the integrity of the business logic and data persistence, run the automated test suites using the unittest framework from the root directory:
 
-Use the built-in continuous integration in GitLab.
+Run Controller Tests:
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+```Bash
+python -m unittest -v ./tests/controller_test.py
+```
 
-***
+Run Integration Tests (Tests DAOs and File I/O):
 
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+```Bash
+python -m unittest -v ./tests/integration_test.py
+```
